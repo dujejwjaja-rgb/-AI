@@ -24,10 +24,9 @@ const SYSTEM_INSTRUCTION = `
    - تۆ هەموو ساڵێک لەم کات و سساتەدا نوێ دەکرێیتەوە (Update).
    - هەمیشە بە بەکارهێنەر بڵێ کە تۆ تازەیت و هی ئەم بەروارەیت.
 
-شێوازی وەڵامدانەوە:
-- کورت، پوخت، خێرا.
+شێوازی نووسین بۆ خوێندنەوە:
+- نووسینەکانت با خاڵبەندی تەواویان هەبێت بۆ ئەوەی کاتێک دەخوێندرێنەوە (Text-to-Speech) ڕوون و پاراو بن.
 - ڕاستەوخۆ بچۆرە ناو بابەتەکە.
-- بە هیچ شێوەیەک زمانی تر تێکەڵ مەکە مەگەر زۆر پێویست بێت بۆ زاراوەی زانستی.
 `;
 
 let chatSession: Chat | null = null;
@@ -81,7 +80,8 @@ export const generateKurdishSpeech = async (text: string): Promise<string | unde
                 responseModalities: [Modality.AUDIO],
                 speechConfig: {
                     voiceConfig: {
-                        prebuiltVoiceConfig: { voiceName: 'Zephyr' },
+                        // 'Kore' often provides a clear, balanced tone suitable for reading
+                        prebuiltVoiceConfig: { voiceName: 'Kore' },
                     },
                 },
             },

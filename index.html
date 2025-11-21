@@ -27,11 +27,16 @@
             animation: {
               'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'glow': 'glow 2s ease-in-out infinite alternate',
+              'audio-wave': 'wave 1s ease-in-out infinite',
             },
             keyframes: {
               glow: {
                 '0%': { boxShadow: '0 0 5px #FEBD11' },
                 '100%': { boxShadow: '0 0 20px #FEBD11, 0 0 10px #ED2024' },
+              },
+              wave: {
+                '0%, 100%': { height: '4px' },
+                '50%': { height: '16px' },
               }
             }
           },

@@ -175,8 +175,8 @@ export const ChatView: React.FC = () => {
         } catch (error) {
             setMessages(prev => prev.map(msg => 
                 msg.id === aiMessageId 
-                    ? { ...msg, text: 'ببورە، کێشەیەک ڕوویدا. تکایە دووبارە هەوڵ بدەرەوە.' }
-                    : msg
+                        ? { ...msg, text: 'ببورە، کێشەیەک ڕوویدا. تکایە دووبارە هەوڵ بدەرەوە.' }
+                        : msg
             ));
         } finally {
             setIsLoading(false);
@@ -236,26 +236,36 @@ export const ChatView: React.FC = () => {
                                 )}
                             </div>
                             
-                            {/* Audio Button for AI messages */}
+                            {/* Audio Button for AI messages - Always visible now */}
                             {msg.role === 'model' && msg.text && (
-                                <div className="absolute -bottom-10 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                                <div className="flex items-center justify-end mt-3 pt-2 border-t border-slate-800/50">
                                     <button
                                         onClick={() => handlePlayAudio(msg.id, msg.text)}
                                         disabled={loadingAudioId === msg.id}
-                                        className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                                        className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
                                             playingMessageId === msg.id
-                                                ? 'bg-red-500/20 text-red-400 border border-red-500/50'
-                                                : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-yellow-400 hover:border-yellow-400/50'
+                                                ? 'bg-red-500/10 text-red-400 border border-red-500/30 shadow-[0_0_10px_rgba(239,68,68,0.2)]'
+                                                : 'bg-slate-800/50 text-slate-400 border border-slate-700 hover:bg-slate-800 hover:text-yellow-400 hover:border-yellow-400/50'
                                         }`}
                                     >
                                         {loadingAudioId === msg.id ? (
-                                            <Loader2 className="w-3 h-3 animate-spin" />
+                                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                         ) : playingMessageId === msg.id ? (
-                                            <StopCircle className="w-3 h-3" />
+                                            <StopCircle className="w-3.5 h-3.5" />
                                         ) : (
-                                            <Volume2 className="w-3 h-3" />
+                                            <Volume2 className="w-3.5 h-3.5" />
                                         )}
                                         <span>{playingMessageId === msg.id ? 'ڕاگرتن' : 'خوێندنەوە'}</span>
+                                        
+                                        {/* Audio Wave Animation */}
+                                        {playingMessageId === msg.id && (
+                                            <div className="flex items-end gap-0.5 h-3 mx-1">
+                                                <div className="w-0.5 bg-red-500 rounded-full animate-audio-wave" style={{ animationDelay: '0ms' }}></div>
+                                                <div className="w-0.5 bg-red-500 rounded-full animate-audio-wave" style={{ animationDelay: '150ms' }}></div>
+                                                <div className="w-0.5 bg-red-500 rounded-full animate-audio-wave" style={{ animationDelay: '300ms' }}></div>
+                                                <div className="w-0.5 bg-red-500 rounded-full animate-audio-wave" style={{ animationDelay: '75ms' }}></div>
+                                            </div>
+                                        )}
                                     </button>
                                 </div>
                             )}
